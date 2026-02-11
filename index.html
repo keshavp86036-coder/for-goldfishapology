@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sorry Goldfish 💛</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Poppins", sans-serif; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #1b1b3a, #0a0a1f 70%);
+      overflow: hidden;
+      padding: 16px;
+      color: white;
+    }
+
+    .hearts::before, .hearts::after {
+      content: "💗 💖 💕 💓";
+      position: absolute;
+      width: 200%;
+      animation: float 18s linear infinite;
+      opacity: 0.15;
+      font-size: 24px;
+    }
+
+    .hearts::after { animation-duration: 25s; top: 50%; }
+
+    @keyframes float {
+      from { transform: translateX(-50%); }
+      to { transform: translateX(0%); }
+    }
+
+    .card {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 32px 22px;
+      text-align: center;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 { font-size: 30px; font-weight: 700; margin-bottom: 6px; }
+
+    .sub { font-size: 14px; opacity: 0.9; margin-bottom: 18px; min-height: 40px; }
+
+    .gif-space {
+      height: 170px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gif-space img {
+      max-height: 170px;
+      border-radius: 18px;
+    }
+
+    .buttons { display: flex; flex-direction: column; gap: 12px; }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 14px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    #yesBtn { background: #ff4d88; color: white; font-weight: 600; }
+    #noBtn { background: #ffffff22; color: white; }
+
+    #thankYou { display: none; flex-direction: column; gap: 16px; align-items: center; }
+
+    .cat { width: 200px; border-radius: 20px; }
+  </style>
+</head>
+
+<body class="hearts">
+
+  <!-- 🎵 SAD PIANO AUTOPLAY -->
+  <audio autoplay loop>
+    <source src="piano.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+
+    <h1>Sorry Goldfish 💛</h1>
+
+    <div class="sub" id="message">Will you forgive you dumboo?</div>
+
+    <div class="gif-space">
+      <img id="mainGif" src="gif1.gif" alt="cute gif">
+    </div>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes 🥺</button>
+      <button id="noBtn">No 🙈</button>
+    </div>
+
+    <div id="thankYou">
+      <h1>Thank you Goldfish 💖</h1>
+      <img class="cat" src="cat.gif" alt="cat" />
+    </div>
+
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const thankYou = document.getElementById("thankYou");
+    const message = document.getElementById("message");
+    const gif = document.getElementById("mainGif");
+
+    const messages = [
+      "please please please 🥺",
+      "this will be the last time, no mistakes again",
+      "won't you forgive you little dumboo 😟",
+      "sorry sorry so many times 💔"
+    ];
+
+    const gifs = [
+      "gif2.gif",
+      "gif3.gif",
+      "gif4.gif",
+      "gif5.gif"
+    ];
+
+    let index = 0;
+    let noScale = 1;
+    let yesScale = 1;
+
+    noBtn.addEventListener("click", () => {
+      if (index < messages.length) {
+        message.textContent = messages[index];
+        gif.src = gifs[index];
+        index++;
+      }
+
+      noScale -= 0.15;
+      yesScale += 0.15;
+
+      if (noScale <= 0.2) {
+        noBtn.style.opacity = "0";
+        setTimeout(() => noBtn.style.display = "none", 200);
+      } else {
+        noBtn.style.transform = `scale(${noScale})`;
+      }
+
+      yesBtn.style.transform = `scale(${yesScale})`;
+    });
+
+    yesBtn.addEventListener("click", () => {
+      document.querySelector(".buttons").style.display = "none";
+      message.style.display = "none";
+      gif.style.display = "none";
+      thankYou.style.display = "flex";
+    });
+  </script>
+
+</body>
+</html>
